@@ -62,7 +62,13 @@
         "name": "Water pressure"
       },
       "thermal_mode": {
-        "name": "Thermal mode"
+        "name": "Thermal mode",
+        "state": {
+          "idle": "Idle",
+          "heating": "Heating",
+          "hot_water": "Hot water",
+          "cooling": "Cooling"
+        }
       },
       "operating_mode": {
         "name": "Operating mode"

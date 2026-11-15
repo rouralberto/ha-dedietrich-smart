@@ -51,6 +51,23 @@ def _scop(appliance: dict) -> float | None:
     return (_heat_pump_producer(appliance) or {}).get("seasonalEfficiency")
 
 
+# What the heat pump is doing (activeThermalMode) -> a translated state. Idle, HeatingCH
+# (space heating) and HeatingDHW (hot water) are what the cloud sends; CoolingCH is assumed
+# by analogy. Any other value is shown as the cloud sends it (see DeDietrichSensor), so a
+# mode we haven't seen yet never makes the sensor fail.
+THERMAL_MODES = {
+    "Idle": "idle",
+    "HeatingCH": "heating",
+    "HeatingDHW": "hot_water",
+    "CoolingCH": "cooling",
+}
+
+
+def _thermal_mode(appliance: dict) -> str | None:
+    raw = appliance.get("activeThermalMode")
+    return None if raw is None else THERMAL_MODES.get(raw, raw)
+
+
 @dataclass(frozen=True, kw_only=True)
 class DeDietrichSensorDescription(SensorEntityDescription):
     kind: Kind
@@ -118,7 +135,9 @@ SENSORS: tuple[DeDietrichSensorDescription, ...] = (
         key="thermal_mode",
         translation_key="thermal_mode",
         kind="appliance",
-        value_fn=lambda a: a.get("activeThermalMode"),
+        device_class=SensorDeviceClass.ENUM,
+        options=list(THERMAL_MODES.values()),
+        value_fn=_thermal_mode,
     ),
     DeDietrichSensorDescription(
         key="operating_mode",
@@ -244,4 +263,12 @@ class DeDietrichSensor(DeDietrichEntity, SensorEntity):
         super().__init__(coordinator, description.kind, item_id, description.key)
 
     def _update_attrs(self) -> None:
-        self._attr_native_value = self.entity_description.value_fn(self.item)
+        value = self.entity_description.value_fn(self.item)
+        # An enum value the cloud has never sent before: add it rather than fail the state.
+        if (
+            self.entity_description.device_class is SensorDeviceClass.ENUM
+            and value is not None
+            and value not in self.options
+        ):
+            self._attr_options = [*self.options, value]
+        self._attr_native_value = value

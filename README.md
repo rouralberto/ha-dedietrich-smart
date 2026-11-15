@@ -74,7 +74,7 @@ The integration creates one device for the heat pump (the "appliance"), one for 
 |---|---|
 | **Thermostat** (each climate zone) | Climate entity, room temperature, current schedule setpoint, next setpoint and when it starts, heat demand, fireplace mode (if supported), **heating curve** slope and base temperature, maximum flow temperature |
 | **Hot water** | Water heater entity, water temperature, heating on/off, comfort temperature and eco temperature |
-| **Heat pump** | **Heating/cooling mode** (if your system can cool), outdoor temperature (from the appliance and from the weather service), water pressure and a pressure-problem sensor (if reported), operating mode, thermal mode, status, cloud connection, holiday mode, energy consumed/delivered today for heating and hot water, **COP today**, **seasonal efficiency (SCOP)** |
+| **Heat pump** | **Heating/cooling mode** (if your system can cool), outdoor temperature (from the appliance and from the weather service), water pressure and a pressure-problem sensor (if reported), operating mode, thermal mode (what it is doing: *Idle*, *Heating*, *Hot water* or *Cooling*), status, cloud connection, holiday mode, energy consumed/delivered today for heating and hot water, **COP today**, **seasonal efficiency (SCOP)** |
 
 A **heating circuit without its own thermostat** still gets a climate entity, so you can set its mode and schedule. It shows up as a *Heating circuit* device, without the room temperature sensor or fireplace mode.
 

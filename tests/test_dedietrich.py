@@ -191,6 +191,12 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     assert state(hass, "number", f"{DHW}_dhw_comfort").state == "55.0"
     assert state(hass, "number", f"{DHW}_dhw_reduced").state == "40.0"
 
+    # activeThermalMode "HeatingCH" -> translated enum state.
+    thermal = state(hass, "sensor", f"{APPLIANCE}_thermal_mode")
+    assert thermal.state == "heating"
+    assert thermal.attributes["device_class"] == "enum"
+    assert thermal.attributes["options"] == ["idle", "heating", "hot_water", "cooling"]
+
     # The appliance can cool -> cooling energy sensors.
     assert state(hass, "sensor", f"{APPLIANCE}_coolingEnergyConsumed").state == "0.0"
 
@@ -240,6 +246,17 @@ async def test_circuit_renamed_in_app(hass: HomeAssistant, entry, cloud: FakeClo
     circuit = devices.async_get(circuit.id)
     assert (circuit.name, circuit.name_by_user) == ("CIRCA 1", "Basement")
     assert state(hass, "climate", CIRCUIT).attributes["friendly_name"] == "Basement"
+
+
+async def test_thermal_mode_states(hass: HomeAssistant, entry, cloud: FakeCloud) -> None:
+    """Known modes map to translated states; an unknown one is shown as sent, not an error."""
+    appliance = cloud.dashboard["appliances"][0]
+    for raw, expected in (("HeatingDHW", "hot_water"), ("Idle", "idle"), ("Defrost", "Defrost")):
+        appliance["activeThermalMode"] = raw
+        await entry.runtime_data.async_refresh()
+        await hass.async_block_till_done()
+        assert state(hass, "sensor", f"{APPLIANCE}_thermal_mode").state == expected
+    assert "Defrost" in state(hass, "sensor", f"{APPLIANCE}_thermal_mode").attributes["options"]
 
 
 async def test_offline_appliance(hass: HomeAssistant, entry, cloud: FakeCloud) -> None:
