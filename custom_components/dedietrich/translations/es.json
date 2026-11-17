@@ -1,0 +1,169 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "De Dietrich Smart",
+        "description": "Inicia sesión con el correo y la contraseña de la app De Dietrich Smart (las cuentas de Remeha Home y Baxi también sirven).",
+        "data": {
+          "email": "Correo electrónico",
+          "password": "Contraseña"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Iniciar sesión de nuevo",
+        "description": "El inicio de sesión de De Dietrich Smart para {email} ha dejado de funcionar. Introduce su contraseña actual.",
+        "data": {
+          "password": "Contraseña"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Correo o contraseña incorrectos.",
+      "cannot_connect": "No se pudo conectar con la nube de De Dietrich.",
+      "unknown": "Error inesperado, consulta el registro de Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Esta cuenta ya está configurada.",
+      "reauth_successful": "Sesión iniciada de nuevo."
+    }
+  },
+  "entity": {
+    "climate": {
+      "zone": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "schedule_1": "Programa 1",
+              "schedule_2": "Programa 2",
+              "schedule_3": "Programa 3"
+            }
+          }
+        }
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "state": {
+          "schedule": "Programa",
+          "comfort": "Confort",
+          "eco": "Eco",
+          "boost": "Impulso"
+        }
+      }
+    },
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Temperatura exterior"
+      },
+      "weather_temperature": {
+        "name": "Temperatura exterior (meteorología)"
+      },
+      "water_pressure": {
+        "name": "Presión del agua"
+      },
+      "thermal_mode": {
+        "name": "Modo térmico",
+        "state": {
+          "idle": "En reposo",
+          "heating": "Calefacción",
+          "hot_water": "Agua caliente",
+          "cooling": "Refrigeración"
+        }
+      },
+      "operating_mode": {
+        "name": "Modo de funcionamiento"
+      },
+      "status": {
+        "name": "Estado"
+      },
+      "heating_consumed": {
+        "name": "Energía consumida en calefacción hoy"
+      },
+      "heating_delivered": {
+        "name": "Energía entregada en calefacción hoy"
+      },
+      "hotwater_consumed": {
+        "name": "Energía consumida en agua caliente hoy"
+      },
+      "hotwater_delivered": {
+        "name": "Energía entregada en agua caliente hoy"
+      },
+      "cooling_consumed": {
+        "name": "Energía consumida en refrigeración hoy"
+      },
+      "cooling_delivered": {
+        "name": "Energía entregada en refrigeración hoy"
+      },
+      "cop_today": {
+        "name": "COP de hoy"
+      },
+      "seasonal_efficiency": {
+        "name": "Eficiencia estacional (SCOP)"
+      },
+      "room_temperature": {
+        "name": "Temperatura ambiente"
+      },
+      "schedule_setpoint": {
+        "name": "Consigna del programa"
+      },
+      "next_setpoint": {
+        "name": "Próxima consigna"
+      },
+      "next_switch_time": {
+        "name": "Hora de la próxima consigna"
+      },
+      "water_temperature": {
+        "name": "Temperatura del agua"
+      },
+      "max_flow_temperature": {
+        "name": "Temperatura máxima de impulsión"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Conexión con la nube"
+      },
+      "holiday": {
+        "name": "Modo vacaciones"
+      },
+      "water_pressure_problem": {
+        "name": "Presión del agua"
+      },
+      "demand": {
+        "name": "Demanda de calor"
+      },
+      "dhw_heating": {
+        "name": "Calentando"
+      }
+    },
+    "number": {
+      "dhw_comfort": {
+        "name": "Temperatura confort"
+      },
+      "dhw_reduced": {
+        "name": "Temperatura eco"
+      },
+      "heating_curve_slope": {
+        "name": "Pendiente de la curva de calefacción"
+      },
+      "heating_curve_base": {
+        "name": "Temperatura base de la curva de calefacción"
+      }
+    },
+    "switch": {
+      "fireplace": {
+        "name": "Modo chimenea"
+      }
+    },
+    "select": {
+      "heating_cooling": {
+        "name": "Calefacción/refrigeración",
+        "state": {
+          "auto": "Automático",
+          "heating": "Solo calefacción",
+          "cooling": "Solo refrigeración"
+        }
+      }
+    }
+  }
+}
