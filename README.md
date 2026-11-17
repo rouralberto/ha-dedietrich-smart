@@ -102,8 +102,9 @@ This applies to the whole heat pump, so every zone follows it.
 | **Automatic** | Heats or cools as the season requires. This is the usual setting. |
 | **Heating only** | Never cools. |
 | **Cooling only** | Cools. The climate entities then offer **Cool** instead of **Heat**. |
+| **Off** | Switches off the whole heat pump. The zones keep their own modes, so everything carries on where it was when you pick another option. |
 
-The cloud also has an *Off* mode that switches off the whole heat pump. I left it out on purpose: you can turn each zone off from its climate entity.
+*Off* is meant for pausing the heat pump for a while, for example from an automation that sheds load when the house is about to exceed its contracted power. To turn off a single zone, use its climate entity instead.
 
 ### Heating curve
 
@@ -133,6 +134,7 @@ Setting the water heater's temperature changes the eco temperature while in Eco 
 - **Energy figures** come from the cloud's daily totals. They refresh every 15 minutes, lag behind reality by up to an hour, and reset at midnight. **COP today** is heat delivered ÷ electricity consumed, using those totals.
 - **What has been tested live on the reference system:**
   - Switching between *Automatic* and *Heating only*.
+  - *Off* and back to *Automatic* while heating: the compressor stopped about 5 seconds after the command. Back on, the heat pump waited about 6 minutes before it started the compressor again. Not checked: whether *Off* also stops hot water production.
   - Writing the heating curve: the API accepted a write of its current values.
   - *Cooling only* has **not** been tried yet, because these features were added in November. It uses the value that the API accepts and that other heat pump users use.
 - **Not supported (yet):**

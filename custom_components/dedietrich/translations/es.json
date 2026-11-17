@@ -161,7 +161,8 @@
         "state": {
           "auto": "Automático",
           "heating": "Solo calefacción",
-          "cooling": "Solo refrigeración"
+          "cooling": "Solo refrigeración",
+          "off": "Apagada"
         }
       }
     }

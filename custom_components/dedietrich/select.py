@@ -1,4 +1,4 @@
-"""Heating/cooling mode of a heat pump that can cool. It applies to the whole system."""
+"""Heating/cooling mode (or off) of a heat pump that can cool. It applies to the whole system."""
 
 from __future__ import annotations
 
@@ -9,12 +9,14 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import DeDietrichConfigEntry
 from .entity import DeDietrichEntity
 
-# option -> the API's operatingMode. The API also accepts "Off" (the whole heat pump
-# off); it's left out on purpose: each zone can already be turned off on its own.
+# option -> the API's operatingMode.
 OPTIONS = {
     "auto": "AutomaticCoolingHeating",  # heats or cools as the season requires
     "heating": "AutomaticHeating",
     "cooling": "ForcedCooling",
+    # The whole heat pump off: the compressor stops within seconds, and the zones keep
+    # their own modes for when it is switched back. For load shedding and the like.
+    "off": "Off",
 }
 MODE_TO_OPTION = {mode: option for option, mode in OPTIONS.items()}
 

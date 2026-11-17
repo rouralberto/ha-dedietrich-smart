@@ -421,7 +421,7 @@ async def test_heating_cooling(hass: HomeAssistant, entry, cloud: FakeCloud) -> 
     select = eid(hass, "select", f"{APPLIANCE}_heating_cooling")
     climate = eid(hass, "climate", ZONE)
     assert hass.states.get(select).state == "auto"
-    assert hass.states.get(select).attributes["options"] == ["auto", "heating", "cooling"]
+    assert hass.states.get(select).attributes["options"] == ["auto", "heating", "cooling", "off"]
     assert hass.states.get(climate).attributes["hvac_modes"] == ["auto", "heat", "off"]
 
     await call(hass, "select", "select_option", select, option="cooling")
@@ -438,6 +438,13 @@ async def test_heating_cooling(hass: HomeAssistant, entry, cloud: FakeCloud) -> 
     await call(hass, "select", "select_option", select, option="heating")
     assert cloud.calls[-1] == ("POST", f"/appliances/{APPLIANCE}/operatingmode",
                                {"operatingMode": "AutomaticHeating"})
+    assert hass.states.get(climate).state == "heat"
+
+    # Off switches the whole heat pump off; the zones keep their own modes.
+    await call(hass, "select", "select_option", select, option="off")
+    assert cloud.calls[-1] == ("POST", f"/appliances/{APPLIANCE}/operatingmode",
+                               {"operatingMode": "Off"})
+    assert hass.states.get(select).state == "off"
     assert hass.states.get(climate).state == "heat"
     await later(hass, 10)
 
